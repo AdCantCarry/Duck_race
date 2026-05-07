@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tham Gia Đua Vịt</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-database-compat.js"></script>
+    
+    <style>
+        /* Căn giữa toàn bộ nội dung */
+        body, html { 
+            height: 100%; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: #a2d2ff; 
+            font-family: 'Arial', sans-serif; 
+            overflow: hidden;
+        }
+
+        .box { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 30px; 
+            box-shadow: 0 10px 0 #80ced6, 0 15px 30px rgba(0,0,0,0.1); 
+            width: 85%; 
+            max-width: 400px; 
+            text-align: center;
+            opacity: 0; 
+        }
+
+        h2 { color: #ff9800; font-size: 2rem; margin-top: 0; }
+
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            border-radius: 15px; 
+            border: 2px solid #ddd; 
+            font-size: 1.1rem; 
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: #ff9800; }
+
+        button { 
+            margin-top: 20px; 
+            width: 100%; 
+            padding: 18px; 
+            background: #ff9800; 
+            color: white; 
+            border: none; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            cursor: pointer; 
+            box-shadow: 0 6px 0 #e68900;
+            position: relative;
+        }
+
+        p { color: #666; margin-bottom: 25px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 class="title">🦆 DUCK RACE 🦆</h2>
+        <p>Nhập tên của bạn để tham gia cuộc đua!</p>
+        <input type="text" id="playerName" placeholder="Nhập tên tại đây...">
+        <button id="joinBtn" onclick="sendName()">THAM GIA NGAY</button>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhhTm4FXaeyxUdpRJ5w9LOqsSwWsLcoy4",
+            authDomain: "duckraceqr.firebaseapp.com",
+            databaseURL: "https://duckraceqr-default-rtdb.firebaseio.com",
+            projectId: "duckraceqr",
+            storageBucket: "duckraceqr.firebasestorage.app",
+            messagingSenderId: "93703075786",
+            appId: "1:93703075786:web:9194043b52eab84e1dc133",
+            measurementId: "G-2LYYT4PTP2"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // HIỆU ỨNG ANIME.JS MỞ TRANG
+        window.onload = () => {
+            anime({
+                targets: '.box',
+                scale: [0.5, 1],
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 1000,
+                easing: 'easeOutElastic(1, .6)'
+            });
+        };
+
+        function sendName() {
+            const nameInput = document.getElementById('playerName');
+            const btn = document.getElementById('joinBtn');
+            const name = nameInput.value;
+
+            if (name.trim() !== "") {
+                // Hiệu ứng nút bấm khi thành công
+                anime({
+                    targets: '#joinBtn',
+                    scale: [1, 0.9, 1],
+                    duration: 200,
+                    easing: 'easeInOutQuad'
+                });
+
+                database.ref('players').push({ name: name });
+                
+                alert("Xong rồi! Nhìn lên màn hình lớn xem vịt của bạn nhé!");
+                nameInput.value = "";
+            } else {
+                // Hiệu ứng rung rinh khi quên nhập tên
+                anime({
+                    targets: '.box',
+                    translateX: [-10, 10, -10, 10, 0],
+                    duration: 400,
+                    easing: 'easeInOutQuad'
+                });
+                alert("Bạn chưa nhập tên mà!");
+            }
+        }
+    </script>
+</body>
+</html>
